@@ -1,9 +1,9 @@
-find_package(Boost REQUIRED
+find_package(Boost REQUIRED COMPONENTS
     filesystem
-    system
     thread
     chrono
-    program_options)
+    program_options
+    OPTIONAL_COMPONENTS system)
 
 rock_library(pddl_planner
     SOURCES Planning.cpp
@@ -36,12 +36,8 @@ rock_library(pddl_planner
         base-types
         base-lib
         base-logging
-    DEPS_PLAIN
-        Boost_FILESYSTEM
-        Boost_SYSTEM
-        Boost_THREAD
-        Boost_CHRONO
-        Boost_PROGRAM_OPTIONS
+    DEPS
+        ${Boost_LIBRARIES}
     )
 
 rock_executable(pddl_planner_bin Main.cpp
